@@ -5,6 +5,8 @@
 
 ![Maintainer](https://img.shields.io/badge/maintainer-ckntav-blue)
 ![Last commit](https://img.shields.io/github/last-commit/ckntav/rChEA3)
+![CRAN status](https://www.r-pkg.org/badges/version/rChEA3) ![CRAN
+downloads](https://cranlogs.r-pkg.org/badges/grand-total/rChEA3)
 
 **An R client for the [ChEA3](https://maayanlab.cloud/chea3/)
 transcription factor enrichment API.**
@@ -26,13 +28,30 @@ generate publication-ready figures.
 
 ## Installation
 
+### From CRAN (stable version)
+
+``` r
+install.packages("rChEA3")
+```
+
+### From GitHub (development version)
+
 You can install the development version of rChEA3 from
 [GitHub](https://github.com/) with:
 
 ``` r
-# install.packages("pak")
+# install.packages("pak")  # if not already installed
 pak::pak("ckntav/rChEA3")
+
+# or, alternatively:
+# install.packages("devtools")  # if not already installed
+devtools::install_github("ckntav/rChEA3")
 ```
+
+## Documentation
+
+For comprehensive documentation and vignettes, visit the [rChEA3
+documentation page](https://ckntav.github.io/rChEA3/).
 
 ## Quick start
 
@@ -85,6 +104,19 @@ results <- queryChEA3(my_gene_list)
 
 This function sends the query gene list to the ChEA3 web server and
 performs the transcription factor enrichment analysis.
+
+By default, the query is sent to the public ChEA3 API
+(`https://maayanlab.cloud/chea3/api/enrich/`). If you run a local or
+self-hosted ChEA3 instance (see the [ChEA3 source
+repository](https://github.com/MaayanLab/chea3)), pass its endpoint
+through the `url` argument:
+
+``` r
+results <- queryChEA3(my_gene_list,
+                      url = "http://localhost:8080/chea3/api/enrich/")
+```
+
+The URL must point to the full `enrich/` endpoint.
 
 Once the analysis is complete, the available results from different
 collections are displayed.
@@ -328,5 +360,5 @@ omics integration. *Nucleic Acids Research*, 47(W1), W212–W224.
 
 - [ChEA3 web server](https://maayanlab.cloud/chea3/) - For detailed
   information about collections and methodology
-- [Original Publication](https://doi.org/10.1093/nar/gkz446) - ChEA3
-  paper in Nucleic Acids Research
+- [Original publication](https://doi.org/10.1093/nar/gkz446) - ChEA3
+  paper in *Nucleic Acids Research*
